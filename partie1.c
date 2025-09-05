@@ -1,4 +1,15 @@
 #include <stdio.h>
+float calculerMoyenne(int notes[], int n)
+{
+    float total= 0;
+    
+    for (int i = 0; i < n; i++)
+    {
+        total += notes[i];
+    }
+    float moyenne = total / n;
+    return moyenne;
+}
 int trouverMax(int notes[], int n)
 {
     int MAX = notes[0]; 
@@ -23,22 +34,36 @@ int trouverMin(int notes[], int n)
     }
     return MIN;
 }
+int compterReussites(int notes[], int n)
+{
+    int reussites = 0;
+    for (int i = 0; i < n; i++)
+    {
+        if (notes[i]>= 10)
+        {
+            reussites++;
+        }
+    }
+    return reussites;
+}
 int main()
 {
     int etudiants;
     float TOTAL = 0.0;
+    int note[30];
 
     printf("entrez les nombres des etudiants: \n");
     scanf("%d", &etudiants);
-
-    float notes[30];
-    for (int i = 0; i < etudiants; i++)
+        for (int i = 0; i < etudiants; i++)
     {
         printf("Saisir les notes: \n");
-        scanf("%f", &notes[i]);
-        TOTAL += notes[i];
+        scanf("%d", &note[i]);
     }
-    float MOYENNE = TOTAL / etudiants;
-    printf("la moyenne de classe : %.2f", MOYENNE);
+    
+    printf("la moyenne de classe : %.2f\n", calculerMoyenne(note, etudiants));
+    printf("la note plus elvee de classe : %d\n", trouverMax(note, etudiants));
+    printf("la note plus minimum de classe : %d\n", trouverMin(note, etudiants));
+    printf("le nombre des reuissites: %d\n", compterReussites(note, etudiants));
+
     return 0;
 }
